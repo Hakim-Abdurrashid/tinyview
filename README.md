@@ -14,7 +14,7 @@ Get the newest version from [Releases](https://github.com/Hakim-Abdurrashid/tiny
 | System | File | Install |
 |---|---|---|
 | Windows 10 or 11, 64-bit | `Tinyview-windows-x64.zip` | Unzip it and open `tinyview.exe` in the `Tinyview` folder. |
-| macOS, Apple silicon or Intel | `Tinyview-macos.dmg` | Open it and drag Tinyview into Applications. |
+| macOS 14.4 or later, Apple silicon or Intel | `Tinyview-macos.dmg` | Open it and drag Tinyview into Applications. |
 | Linux, x86-64 | `Tinyview-linux-x86_64.AppImage` | Make it executable (`chmod +x`) and run it. |
 
 - The downloads are not signed, so Windows and macOS ask before they open

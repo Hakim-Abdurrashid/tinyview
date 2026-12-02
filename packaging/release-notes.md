@@ -3,7 +3,7 @@ Tinyview now runs on Windows and macOS as well as Linux.
 | System | Download |
 |---|---|
 | Windows 10 or 11, 64-bit | `Tinyview-windows-x64.zip`: unzip it and open `tinyview.exe` |
-| macOS MACOS_MIN or later, Apple silicon or Intel | `Tinyview-macos.dmg`: drag Tinyview into Applications |
+| macOS 14.4 or later, Apple silicon or Intel | `Tinyview-macos.dmg`: drag Tinyview into Applications |
 | Linux x86-64 (Ubuntu 22.04, Debian 12, Fedora 36 or newer) | `Tinyview-linux-x86_64.AppImage`: `chmod +x` it and run it |
 
 The downloads are not signed. The first time, Windows asks you to confirm

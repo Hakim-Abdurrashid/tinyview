@@ -124,6 +124,9 @@ jobs:
           modules: qtserialport
           tools: tools_mingw1510
           cache: true
+          # Qt 6.11 and later split their Windows packages by compiler, which
+          # only aqtinstall's main branch knows so far (no release since 3.3.0).
+          aqtsource: git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4
       - name: Build
         run: |
           mkdir build && cd build
@@ -133,7 +136,7 @@ jobs:
         run: |
           mkdir Tinyview
           cp build/release/tinyview.exe Tinyview/
-          windeployqt --release --qmldir src --compiler-runtime --no-translations --no-system-d3d-compiler --no-opengl-sw Tinyview/tinyview.exe
+          windeployqt --release --qmldir src --compiler-runtime --no-translations --no-system-d3d-compiler --no-system-dxc-compiler --no-opengl-sw Tinyview/tinyview.exe
           cp -r LICENSE packaging/THIRD-PARTY.txt packaging/licenses Tinyview/
           7z a -tzip Tinyview-windows-x64.zip Tinyview
       - name: Check that it starts

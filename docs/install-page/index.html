@@ -126,7 +126,7 @@ details p{margin:0 0 8px}
         </div>
         <div data-for="macos" hidden>
           <a class="dl" href="https://github.com/Hakim-Abdurrashid/tinyview/releases/latest/download/Tinyview-macos.dmg"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for macOS</a>
-          <p class="meta"><span>Tinyview-macos.dmg</span> · <span>SIZE_MACOS</span> · <span>MACOS_MIN, Apple silicon or Intel</span></p>
+          <p class="meta"><span>Tinyview-macos.dmg</span> · <span>SIZE_MACOS</span> · <span>macOS 14.4 or later, Apple silicon or Intel</span></p>
         </div>
         <div data-for="linux" hidden>
           <a class="dl" href="https://github.com/Hakim-Abdurrashid/tinyview/releases/latest/download/Tinyview-linux-x86_64.AppImage"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Linux</a>
@@ -242,7 +242,10 @@ details p{margin:0 0 8px}
     </details>
     <details>
       <summary>Windows blocks it, or Defender removes it<span class="os">Windows</span></summary>
-      <div><p><b>Windows protected your PC</b> appears once, because the download is not signed: choose <b>More info</b>, then <b>Run anyway</b>. If your antivirus quarantines <code>tinyview.exe</code>, restore it from Windows Security › Protection history, or ask whoever manages your laptop.</p></div>
+      <div>
+        <p><b>Windows protected your PC</b> appears once, because the download is not signed: choose <b>More info</b>, then <b>Run anyway</b>. If your antivirus quarantines <code>tinyview.exe</code>, restore it from Windows Security › Protection history, or ask whoever manages your laptop.</p>
+        <p>If the message names <b>Smart App Control</b>, Windows makes no exception for apps that are not signed, and there is no Run anyway. Use Tinyview on another computer, or ask whoever manages the laptop.</p>
+      </div>
     </details>
     <details>
       <summary>macOS says it cannot open or verify Tinyview<span class="os">macOS</span></summary>

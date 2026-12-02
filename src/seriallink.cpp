@@ -4,7 +4,9 @@
 
 #include <QCoreApplication>
 #include <QElapsedTimer>
+#include <QFileInfo>
 #include <QSerialPort>
+#include <QSerialPortInfo>
 
 static const QByteArray kPrompt = "ch> ";
 
@@ -30,6 +32,7 @@ bool Link::open(const QString &path, QString *error) {
     port->setDataTerminalReady(true);
     port->setRequestToSend(true);
     m_port = port;
+    m_path = path;
     return true;
 }
 
@@ -43,7 +46,22 @@ void Link::close() {
 Link::Result Link::failure() {
     const auto error = m_port->error();
     m_port->clearError();
-    return error == QSerialPort::TimeoutError || error == QSerialPort::NoError ? Timeout : Gone;
+    if (error != QSerialPort::TimeoutError && error != QSerialPort::NoError)
+        return Gone;
+    return stillThere() ? Timeout : Gone;
+}
+
+// A port whose cable was pulled may report no error at all and only fall
+// silent, so after a quiet wait, look for the port itself.
+bool Link::stillThere() const {
+#ifdef Q_OS_WIN
+    for (const QSerialPortInfo &info : QSerialPortInfo::availablePorts())
+        if (info.portName().compare(m_port->portName(), Qt::CaseInsensitive) == 0)
+            return true;
+    return false;
+#else
+    return QFileInfo::exists(m_path.startsWith('/') ? m_path : "/dev/" + m_path);
+#endif
 }
 
 Link::Result Link::send(const QByteArray &bytes, int timeoutMs) {

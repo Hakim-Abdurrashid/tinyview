@@ -40,8 +40,10 @@ private:
     // Reads until the line has been quiet for quietMs.
     Result drain(int quietMs);
     Result failure();
+    bool stillThere() const;
 
     QSerialPort *m_port = nullptr;
+    QString m_path;
 #else
     int m_fd = -1;
 #endif
