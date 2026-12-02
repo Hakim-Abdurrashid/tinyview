@@ -14,6 +14,9 @@ ApplicationWindow {
     title: "Tinyview"
     color: theme.window
 
+    // The font Tinyview carries (Theme::installFont), even where Roboto would
+    // otherwise take over the controls.
+    font.family: "Liberation Sans"
     Material.theme: Material.Dark
     Material.accent: theme.accent
     Material.roundedScale: theme.radius

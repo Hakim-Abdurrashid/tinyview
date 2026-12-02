@@ -3340,6 +3340,7 @@ int main(int argc, char *argv[]) {
     for (const char *name : {"WAYLAND_DISPLAY", "DISPLAY", "QT_QPA_PLATFORMTHEME", "XDG_CURRENT_DESKTOP"})
         qunsetenv(name);
     QGuiApplication app(argc, argv);
+    Theme::installFont(); // as the app does, so the layout is measured in its own font
     TinyviewTests tests;
     return QTest::qExec(&tests, argc, argv);
 }

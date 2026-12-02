@@ -171,6 +171,10 @@ tests through the Qt Serial Port code on Linux.
 Linux and macOS and packages Tinyview for all three systems. Pushing a tag such
 as `v0.5.0` publishes the packages as a release.
 
+Tinyview carries the font it is laid out in, Liberation Sans (`src/fonts`,
+under the SIL Open Font License in `src/fonts/OFL.txt`), so its window looks
+the same on every system.
+
 The rules for talking to the tinySA come from its firmware source at the
 version in use (`v1.4-140-g294ba13`) and from measurements on a tinySA Ultra,
 hardware V0.4.5.1.1. They are noted where they matter, in `src/analyzer.cpp`

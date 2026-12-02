@@ -5,6 +5,8 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QFontDatabase>
+#include <QGuiApplication>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QRegularExpression>
@@ -95,6 +97,17 @@ QColor Theme::readable(QColor color, const QColor &background, double wanted) {
                                  float(color.greenF() + (1 - color.greenF()) * .08),
                                  float(color.blueF() + (1 - color.blueF()) * .08));
     return color;
+}
+
+// Tinyview is laid out, and its layout tested, in Liberation Sans. It carries
+// the font, so the window looks the same on every system, whatever its own
+// font is (Windows' Segoe UI and the Mac's San Francisco are wider).
+void Theme::installFont() {
+    for (const char *file : {":/fonts/LiberationSans-Regular.ttf", ":/fonts/LiberationSans-Bold.ttf"})
+        QFontDatabase::addApplicationFont(QString::fromLatin1(file));
+    QFont font = QGuiApplication::font();
+    font.setFamily(QStringLiteral("Liberation Sans"));
+    QGuiApplication::setFont(font);
 }
 
 void Theme::reload() {

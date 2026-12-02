@@ -13,5 +13,7 @@
         <file alias="ViewChoice.qml">ViewChoice.qml</file>
         <file alias="ViewField.qml">ViewField.qml</file>
         <file alias="definitions.json">definitions.json</file>
+        <file alias="fonts/LiberationSans-Regular.ttf">fonts/LiberationSans-Regular.ttf</file>
+        <file alias="fonts/LiberationSans-Bold.ttf">fonts/LiberationSans-Bold.ttf</file>
     </qresource>
 </RCC>

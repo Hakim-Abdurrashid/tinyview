@@ -49,6 +49,9 @@ public:
     static QString readAccent(const QString &path);
     static double contrast(const QColor &a, const QColor &b);
     static QColor readable(QColor color, const QColor &background, double wanted);
+    // Makes the font Tinyview carries the one it writes in. Call it before
+    // anything is shown.
+    static void installFont();
 
 signals:
     void changed();

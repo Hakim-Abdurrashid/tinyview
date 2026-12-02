@@ -85,6 +85,7 @@ int main(int argc, char *argv[]) {
     }
 #endif
 
+    Theme::installFont();
     QQuickStyle::setStyle("Material");
     qmlRegisterType<SpectrumPlot>("Tinyview", 1, 0, "SpectrumPlot");
     qmlRegisterUncreatableType<Backend>("Tinyview", 1, 0, "Backend", "provided by the app");

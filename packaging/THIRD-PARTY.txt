@@ -10,6 +10,9 @@ Qt 6.12.1 is at https://download.qt.io/official_releases/qt/6.12/6.12.1/
 Qt holds third-party code under its own licenses, which are listed at
 https://doc.qt.io/qt-6/licenses-used-in-qt.html
 
+Liberation Sans 2.1.5, the font Tinyview writes in, by Red Hat and Google,
+under the SIL Open Font License 1.1 (licenses/OFL-1.1-Liberation.txt).
+
 Windows download: the MinGW-w64 runtime. libgcc and libstdc++ are under the
 GNU General Public License with the GCC Runtime Library Exception, and
 winpthreads is under the MIT license.
