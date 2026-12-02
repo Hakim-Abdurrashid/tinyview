@@ -1,5 +1,6 @@
 #include "fake_tinysa.h"
 
+#include <QFile>
 #include <QMutexLocker>
 #include <cmath>
 #include <cstdlib>
@@ -23,6 +24,14 @@ FakeTinySA::FakeTinySA(QObject *parent) : QThread(parent) {
     ::cfmakeraw(&raw);
     if (::openpty(&m_master, &m_slave, name, &raw, nullptr) == 0)
         m_path = QString::fromLocal8Bit(name);
+#ifdef __APPLE__
+    // A tinySA's port vanishes from /dev when its cable is pulled, and that is
+    // how Tinyview notices on a Mac. A pseudo-terminal stays, and macOS says
+    // nothing when its other end closes, so the imitation is reached through
+    // a link that unplugging removes.
+    if (!m_path.isEmpty() && QFile::link(m_path, m_dir.filePath("tinysa")))
+        m_path = m_dir.filePath("tinysa");
+#endif
     ::fcntl(m_master, F_SETFL, O_NONBLOCK);
     m_trace.fill(-100, m_points);
     newSweep(1);
@@ -42,6 +51,9 @@ void FakeTinySA::unplug() {
     ::close(m_master);
     ::close(m_slave);
     m_master = m_slave = -1;
+#ifdef __APPLE__
+    QFile::remove(m_path);
+#endif
 }
 
 void FakeTinySA::forgetReservation() { ::ioctl(m_slave, TIOCNXCL); }

@@ -4,6 +4,7 @@
 #include <QElapsedTimer>
 #include <QMutex>
 #include <QStringList>
+#include <QTemporaryDir>
 #include <QThread>
 #include <QVector>
 #include <atomic>
@@ -70,6 +71,9 @@ private:
 
     int m_master = -1, m_slave = -1;
     QString m_path;
+#ifdef __APPLE__
+    QTemporaryDir m_dir; // where its device name is, see the constructor
+#endif
     std::atomic<bool> m_stop{false};
     std::atomic<bool> m_enabled{true};
     mutable QMutex m_mutex;

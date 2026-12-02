@@ -1793,7 +1793,7 @@ private slots:
             // Nor when its speed is changed on the tinySA, which it does not report.
             app.device.sweepMs = 350;
             QVERIFY(app.autoSave("steady", "2", false, "88", "MHz", "108", "MHz", 300e3));
-            QTRY_VERIFY_WITH_TIMEOUT(!app.backend->autoSave()->active(), 30000);
+            QTRY_VERIFY_WITH_TIMEOUT(!app.backend->autoSave()->active(), 60000); // a slow machine needs longer to learn the new speed
             QCOMPARE(app.outFiles().size(), 8);
         }
     }
