@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tinyview
+GenericName=Spectrum Analyzer
+Comment=Plot and control a tinySA Ultra, with a definition for everything
+Exec=tinyview
+Icon=tinyview
+Terminal=false
+Categories=Science;Electronics;
+Keywords=tinysa;spectrum;analyzer;rf;rbw;frequency;
+StartupWMClass=tinyview

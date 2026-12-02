@@ -1,0 +1,208 @@
+# Tests Tinyview and packages it for Windows, macOS and Linux. A tag such as
+# v0.5.0 also publishes the packages as a release.
+name: Build
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  QT_VERSION: '6.12.1'
+
+jobs:
+  test-linux:
+    name: Tests on Linux, ${{ matrix.link }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - link: its own serial code
+            config: ''
+          - link: Qt Serial Port as on Windows and macOS
+            config: CONFIG+=qserialport_link
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: linux_gcc_64
+          modules: qtserialport
+          cache: true
+      - name: Install what the tests start
+        run: sudo apt-get update && sudo apt-get install -y dbus libgl1-mesa-dri libegl1 libxkbcommon0
+      - name: Build and run the tests
+        run: |
+          mkdir -p build/tests && cd build/tests
+          qmake ${{ matrix.config }} ../../tests/tinyview_tests.pro
+          make -j"$(nproc)"
+          QT_FORCE_STDERR_LOGGING=1 QTEST_FUNCTION_TIMEOUT=1200000 ./tinyview_tests
+
+  test-macos:
+    name: Tests on macOS
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: clang_64
+          modules: qtserialport
+          cache: true
+      - name: Build and run the tests
+        run: |
+          mkdir -p build/tests && cd build/tests
+          qmake ../../tests/tinyview_tests.pro
+          make -j"$(sysctl -n hw.ncpu)"
+          QT_FORCE_STDERR_LOGGING=1 QTEST_FUNCTION_TIMEOUT=1200000 ./tinyview_tests
+
+  linux:
+    name: Linux AppImage
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: linux_gcc_64
+          cache: true
+      - name: Install the packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfuse2 xvfb xauth libgl1-mesa-dri libegl1 libxkbcommon-x11-0 libxcb-cursor0 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+          curl -fsSLO https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          curl -fsSLO https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
+          chmod +x linuxdeploy-x86_64.AppImage linuxdeploy-plugin-qt-x86_64.AppImage
+      - name: Build
+        run: |
+          mkdir build && cd build
+          qmake ../tinyview.pro
+          make -j"$(nproc)"
+      - name: Package
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+          QML_SOURCES_PATHS: ${{ github.workspace }}/src
+          OUTPUT: Tinyview-linux-x86_64.AppImage
+        run: |
+          mkdir -p AppDir/usr/share/doc/tinyview
+          cp -r LICENSE packaging/THIRD-PARTY.txt packaging/licenses AppDir/usr/share/doc/tinyview/
+          ./linuxdeploy-x86_64.AppImage --appdir AppDir -e build/tinyview -d desktop/tinyview.desktop \
+            -i desktop/tinyview.svg --plugin qt --output appimage
+          ls -l Tinyview-linux-x86_64.AppImage
+      - name: Check that it starts
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+        run: xvfb-run -a ./Tinyview-linux-x86_64.AppImage --self-check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: Tinyview-linux-x86_64.AppImage
+
+  windows:
+    name: Windows
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: win64_mingw
+          modules: qtserialport
+          tools: tools_mingw1510
+          cache: true
+      - name: Build
+        run: |
+          mkdir build && cd build
+          qmake ../tinyview.pro
+          mingw32-make -j4
+      - name: Package
+        run: |
+          mkdir Tinyview
+          cp build/release/tinyview.exe Tinyview/
+          windeployqt --release --qmldir src --compiler-runtime --no-translations --no-system-d3d-compiler --no-opengl-sw Tinyview/tinyview.exe
+          cp -r LICENSE packaging/THIRD-PARTY.txt packaging/licenses Tinyview/
+          7z a -tzip Tinyview-windows-x64.zip Tinyview
+      - name: Check that it starts
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath Tinyview\tinyview.exe -ArgumentList '--self-check' -PassThru -Wait -RedirectStandardError err.txt
+          Get-Content err.txt
+          exit $p.ExitCode
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: Tinyview-windows-x64.zip
+
+  macos:
+    name: macOS
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          arch: clang_64
+          modules: qtserialport
+          cache: true
+      - name: Build for Apple silicon and Intel
+        run: |
+          mkdir build && cd build
+          qmake ../tinyview.pro QMAKE_APPLE_DEVICE_ARCHS="x86_64 arm64"
+          make -j"$(sysctl -n hw.ncpu)"
+      - name: Package
+        run: |
+          cd build
+          mkdir -p Tinyview.app/Contents/Resources/licenses
+          cp ../LICENSE ../packaging/THIRD-PARTY.txt Tinyview.app/Contents/Resources/
+          cp ../packaging/licenses/* Tinyview.app/Contents/Resources/licenses/
+          macdeployqt Tinyview.app -qmldir=../src
+          codesign --force --deep --sign - Tinyview.app
+          codesign --verify --deep --strict Tinyview.app
+          echo "Architectures: $(lipo -archs Tinyview.app/Contents/MacOS/Tinyview)"
+          echo "Oldest macOS: $(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' Tinyview.app/Contents/Info.plist)"
+          mkdir dmg && mv Tinyview.app dmg/ && ln -s /Applications dmg/Applications
+          hdiutil create -volname Tinyview -srcfolder dmg -ov -format UDZO ../Tinyview-macos.dmg
+      - name: Check that it starts
+        run: |
+          hdiutil attach Tinyview-macos.dmg -mountpoint /Volumes/Tinyview -nobrowse
+          /Volumes/Tinyview/Tinyview.app/Contents/MacOS/Tinyview --self-check
+          hdiutil detach /Volumes/Tinyview
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: Tinyview-macos.dmg
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test-linux, test-macos, linux, windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -l dist
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Tinyview ${GITHUB_REF_NAME#v}" --notes-file packaging/release-notes.md

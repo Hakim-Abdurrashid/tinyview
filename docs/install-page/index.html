@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Tinyview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm lab handout. Pick your computer, download, a few numbered steps, plug in, done.
+   IDEA: the instrument's own screen: a dark display with a faint grid and a yellow trace, and keys you press.
+   PICTURE: the real Tinyview window, connected and sweeping the FM band, set in the screen band beside the download.
+   COLOUR and TYPE: Tinyview's colours: screen black #141416, trace yellow #FFD60A, grid grey. IBM Plex Sans, Plex Mono for commands.
+   LAYOUT: modest title, OS keys and the download in the first screen with the window beside them, then steps with hanging numerals. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e0e10);
+  --ink:light-dark(#141416,#efefea);
+  --soft:light-dark(#585860,#a6a6ad);
+  --line:light-dark(#e2e2de,#26262b);
+  --panel:light-dark(#f5f5f2,#17171a);
+  --code:light-dark(#efefeb,#1d1d21);
+  --mark:light-dark(#7a6000,#FFD60A);
+  --screen:#141416;--screen-ink:#f2f2ee;--screen-soft:#a3a3aa;--grid:rgba(255,255,255,.055);
+  --trace:#FFD60A;--on-trace:#141416}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+code,kbd,pre{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+code{background:var(--code);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+kbd{display:inline-block;min-width:1.9em;text-align:center;padding:.05em .45em;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--panel);white-space:nowrap;font-weight:500}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* The screen band */
+.screen{background:var(--screen);color:var(--screen-ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+.top{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16.5px;margin-bottom:clamp(22px,3vw,40px)}
+.top svg{width:32px;height:32px;flex:none}
+.top .ver{font-weight:400;color:var(--screen-soft);font-size:13.5px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,4.6vw,48px);line-height:1.05;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+.lead{color:var(--screen-soft);margin:0 0 26px;max-width:34em}
+.lead b{color:var(--screen-ink);font-weight:500}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.keys button{font:inherit;font-weight:600;min-height:48px;padding:8px 10px;border-radius:9px;cursor:pointer;
+  color:var(--screen-ink);background:#1f1f23;border:1px solid #34343a;border-bottom-width:3px}
+.keys button:hover{border-color:#56565e}
+.keys button[aria-selected=true]{background:var(--trace);color:var(--on-trace);border-color:#b39500}
+.keys button:focus-visible,.dl:focus-visible,.copy:focus-visible,summary:focus-visible{outline:3px solid var(--trace);outline-offset:3px}
+.hint{font-size:13.5px;color:var(--screen-soft);margin:0 0 14px;min-height:1.6em}
+.dl{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 18px;border-radius:10px;
+  background:var(--trace);color:var(--on-trace);font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 1px 0 #b39500,0 10px 28px rgba(255,214,10,.16)}
+.dl svg{width:20px;height:20px;flex:none}
+.dl:hover{filter:brightness(1.05)}
+.meta{font-size:13.5px;color:var(--screen-soft);margin:10px 2px 0}
+.meta span{white-space:nowrap}
+figure{margin:0}
+.window{border-radius:12px;padding:7px;background:#202024;border:1px solid #333338;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.window img{display:block;width:100%;height:auto;border-radius:7px}
+figcaption{font-size:13.5px;color:var(--screen-soft);margin-top:12px}
+/* Steps */
+h2{font-size:24px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 26px;max-width:42em}
+.steps{list-style:none;margin:0;padding:0;counter-reset:n;max-width:780px}
+.steps>li{counter-increment:n;position:relative;padding:0 0 22px 72px;min-height:56px}
+.steps>li::before{content:counter(n);position:absolute;left:0;top:-10px;font-size:44px;line-height:1;font-weight:700;color:var(--mark);font-variant-numeric:tabular-nums}
+.steps>li+li{border-top:1px solid var(--line);padding-top:18px}
+.steps>li+li::before{top:8px}
+.steps b{font-weight:600}
+.cmd{display:flex;align-items:stretch;gap:0;margin:10px 0 4px;border:1px solid var(--line);border-radius:8px;background:var(--code);max-width:640px}
+.cmd code{flex:1;background:none;padding:10px 12px;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.copy{font:inherit;font-size:13.5px;font-weight:500;border:0;border-left:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;min-width:76px;min-height:44px;cursor:pointer;border-radius:0 8px 8px 0}
+.copy:hover{background:var(--line)}
+.note{font-size:14.5px;color:var(--soft);margin:6px 0 0}
+.req{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 26px;font-size:14.5px;color:var(--soft)}
+.req b{color:var(--ink);font-weight:600}
+[hidden]{display:none!important}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.cols h3{font-size:16.5px;margin:0 0 6px}
+.cols p{margin:0;color:var(--soft);font-size:15.5px}
+.cols .big{font-size:44px;line-height:1;font-weight:700;color:var(--mark);display:block;margin-bottom:10px}
+.tour{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 40px;max-width:980px}
+.tour li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.tour li>span:first-child{white-space:nowrap}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5;max-width:480px;margin:10px 0 0}
+details{border-top:1px solid var(--line);max-width:860px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 34px 15px 0;font-weight:600;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:11px;font-size:22px;font-weight:400;color:var(--soft)}
+details[open] summary::after{content:"–"}
+summary .os{font-weight:400;font-size:13.5px;color:var(--soft);margin-left:8px;white-space:nowrap}
+details>div{padding:0 0 18px}
+details p{margin:0 0 8px}
+.foot{font-size:14px;color:var(--soft)}
+.foot p{margin:0 0 6px;max-width:62em}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.tour{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps>li{padding-left:50px}.steps>li::before{font-size:34px}.tour li{grid-template-columns:86px minmax(0,1fr)}.keys button{font-size:15px;padding:8px 4px}}
+@media(prefers-reduced-motion:no-preference){.panel-in{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+
+<section class="band screen">
+  <div class="wrap">
+    <div class="top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141416" stroke="#3a3a40"/><path d="M10 16v36h44" fill="none" stroke="#8e8e93" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 45l3-3 3 4 3-4 3 3 3-24 4 24 3-3 3 3 2-12 3 12 3-3 3 4 3-3" fill="none" stroke="#FFD60A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Tinyview <span class="ver">version 0.5.0</span>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Install Tinyview</h1>
+        <p class="lead">A live view of the <b>tinySA Ultra</b> spectrum analyzer on your laptop. Set the range and RBW, save sweeps as CSV files, and point at anything in the window to read what it means.</p>
+        <div class="keys" role="tablist" aria-label="Your computer">
+          <button role="tab" id="t-windows" aria-controls="p-windows" aria-selected="false" data-os="windows">Windows</button>
+          <button role="tab" id="t-macos" aria-controls="p-macos" aria-selected="false" data-os="macos">macOS</button>
+          <button role="tab" id="t-linux" aria-controls="p-linux" aria-selected="false" data-os="linux">Linux</button>
+        </div>
+        <p class="hint" id="hint">Pick the computer you will run it on.</p>
+        <div data-for="windows" hidden>
+          <a class="dl" href="https://github.com/Hakim-Abdurrashid/tinyview/releases/latest/download/Tinyview-windows-x64.zip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Windows</a>
+          <p class="meta"><span>Tinyview-windows-x64.zip</span> · <span>SIZE_WINDOWS</span> · <span>Windows 10 or 11, 64-bit</span></p>
+        </div>
+        <div data-for="macos" hidden>
+          <a class="dl" href="https://github.com/Hakim-Abdurrashid/tinyview/releases/latest/download/Tinyview-macos.dmg"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for macOS</a>
+          <p class="meta"><span>Tinyview-macos.dmg</span> · <span>SIZE_MACOS</span> · <span>MACOS_MIN, Apple silicon or Intel</span></p>
+        </div>
+        <div data-for="linux" hidden>
+          <a class="dl" href="https://github.com/Hakim-Abdurrashid/tinyview/releases/latest/download/Tinyview-linux-x86_64.AppImage"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Linux</a>
+          <p class="meta"><span>Tinyview-linux-x86_64.AppImage</span> · <span>SIZE_LINUX</span> · <span>x86-64; Ubuntu 22.04, Debian 12, Fedora 36 or newer</span></p>
+        </div>
+      </div>
+      <figure>
+        <div class="window"><img src="screenshot.png" width="1884" height="996" alt="Tinyview's window: a yellow trace of the FM band from 88 to 108 MHz with one tall peak near 100 MHz, the range and RBW boxes above it, and a definition card under the pointer."></div>
+        <figcaption>Connected and sweeping the FM band. The card under the pointer is one of the definitions: every part of the window has one.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="install-h">
+  <div class="wrap">
+    <h2 id="install-h">Install it</h2>
+
+    <div role="tabpanel" id="p-windows" aria-labelledby="t-windows" data-for="windows" hidden>
+      <p class="sub">Tinyview for Windows is a folder you unzip. Nothing is installed into Windows itself, and it needs no administrator rights or driver.</p>
+      <ol class="steps">
+        <li><b>Download</b> <code>Tinyview-windows-x64.zip</code> with the yellow button.</li>
+        <li><b>Unzip it.</b> Right-click the file, choose <b>Extract All…</b>, then <b>Extract</b>. Tinyview does not run from inside the zip. Move the <b>Tinyview</b> folder somewhere it can stay, such as Documents.</li>
+        <li><b>Open</b> <code>tinyview.exe</code> in the Tinyview folder. Keep it in that folder: it needs the files beside it.</li>
+        <li><b>The first time,</b> Windows may say <b>Windows protected your PC</b>, because this download is not signed. Choose <b>More info</b>, then <b>Run anyway</b>. It does not ask again.</li>
+        <li><b>To find it later,</b> right-click <code>tinyview.exe</code> and choose <b>Pin to Start</b>.</li>
+      </ol>
+    </div>
+
+    <div role="tabpanel" id="p-macos" aria-labelledby="t-macos" data-for="macos" hidden>
+      <p class="sub">One app for Apple silicon and Intel Macs. It needs no driver for the tinySA.</p>
+      <ol class="steps">
+        <li><b>Download</b> <code>Tinyview-macos.dmg</code> with the yellow button and open it.</li>
+        <li><b>Drag Tinyview into Applications</b> in the window that opens, then eject the Tinyview disk.</li>
+        <li><b>Open Tinyview</b> from Applications. Because this download is not signed by Apple, macOS stops it the first time and says it could not verify Tinyview. Close that message (<b>Done</b> or <b>OK</b>).</li>
+        <li><b>Allow it once.</b> Open <b>System Settings › Privacy &amp; Security</b>, scroll down to the message about Tinyview, and choose <b>Open Anyway</b>. Confirm with your password or Touch ID. After that it opens like any other app.
+          <p class="note">Or do the same in Terminal:</p>
+          <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Tinyview.app</code><button class="copy" type="button">Copy</button></div>
+        </li>
+      </ol>
+    </div>
+
+    <div role="tabpanel" id="p-linux" aria-labelledby="t-linux" data-for="linux" hidden>
+      <p class="sub">An AppImage: one file that runs on most distributions without installing anything.</p>
+      <ol class="steps">
+        <li><b>Download</b> <code>Tinyview-linux-x86_64.AppImage</code> with the yellow button.</li>
+        <li><b>Make it runnable</b>, in the file manager (Properties › Allow executing as program) or in a terminal:
+          <div class="cmd"><code>chmod +x ~/Downloads/Tinyview-linux-x86_64.AppImage</code><button class="copy" type="button">Copy</button></div>
+        </li>
+        <li><b>Let your account use USB serial ports.</b> This is needed once per computer. On Ubuntu, Debian and Fedora the group is <code>dialout</code>; on Arch it is <code>uucp</code>.
+          <div class="cmd"><code>sudo usermod -aG dialout $USER</code><button class="copy" type="button">Copy</button></div>
+          <p class="note">Then log out and back in, so the new group takes effect.</p>
+        </li>
+        <li><b>Run it</b> by double-clicking it, or from a terminal:
+          <div class="cmd"><code>~/Downloads/Tinyview-linux-x86_64.AppImage</code><button class="copy" type="button">Copy</button></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="connect-h">
+  <div class="wrap">
+    <h2 id="connect-h">Connect the tinySA</h2>
+    <p class="sub">Tinyview finds it by itself. There is nothing to choose.</p>
+    <div class="cols">
+      <div><span class="big">1</span><h3>Use a data cable</h3><p>Plug the tinySA into the laptop with a USB cable that carries data. Some USB-C cables only charge, and then nothing is found.</p></div>
+      <div><span class="big">2</span><h3>Switch it on</h3><p>Turn the tinySA on with the switch on its edge. It can be on before or after Tinyview opens.</p></div>
+      <div><span class="big">3</span><h3>Watch the status</h3><p>Within a few seconds the status at the top left says <b>Sweeping</b> and the yellow trace appears. Only one program can use the tinySA at a time, so close any other that has it open.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="tour-h">
+  <div class="wrap">
+    <h2 id="tour-h">The first five minutes</h2>
+    <p class="sub">Point at anything in the window and wait a moment to read what it is; <kbd>D</kbd> turns these definitions off and on. The keys below are shortcuts for buttons and boxes in the window.</p>
+    <ul class="tour">
+      <li><span><kbd>S</kbd> <kbd>E</kbd></span><span>Type a start or stop frequency, such as <code>88M</code> or <code>4.115 GHz</code>, and press Enter. Tinyview reads every change back from the tinySA before it calls it set.</span></li>
+      <li><span><kbd>R</kbd></span><span>Choose the resolution bandwidth (RBW). The list shows how long a sweep of the range would take with each choice.</span></li>
+      <li><span><kbd>Space</kbd></span><span>Pause or resume the sweeps.</span></li>
+      <li><span class="save-key"><kbd>Ctrl</kbd> <kbd>S</kbd></span><span>Save the sweep on the screen as a CSV file. Each line is one point: the frequency in Hz, then the power in dBm.</span></li>
+      <li><span><kbd>F</kbd></span><span>Auto save: sweep over and over and save every sweep as its own CSV file, for a set number of files or until you stop it. It can also step through a wide range a span at a time.</span></li>
+      <li><span><kbd>?</kbd> <kbd>Q</kbd></span><span>List every shortcut, or quit. When Tinyview closes, the tinySA goes back to sweeping on its own.</span></li>
+    </ul>
+    <p class="note">A saved file starts like this:</p>
+    <pre aria-label="An example of the start of a saved CSV file">frequency(Hz),power(dBm)
+88000000,-94.53125
+88044543,-95.15625</pre>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="help-h">
+  <div class="wrap">
+    <h2 id="help-h">If something is wrong</h2>
+    <p class="sub">Windows and macOS are new in version 0.5.0. If none of these helps, send a screenshot of Tinyview's window to whoever shared this page.</p>
+
+    <details>
+      <summary>It says “No tinySA found”</summary>
+      <div>
+        <p>Check that the tinySA is on and that the cable carries data: try another cable or another USB port, and leave out hubs.</p>
+        <p>To see whether the computer finds it: on Windows, Device Manager › Ports (COM &amp; LPT) lists a <b>USB Serial Device</b>. On a Mac, <code>ls /dev/cu.usbmodem*</code> in Terminal lists a port. On Linux, <code>ls /dev/serial/by-id/</code> lists one that starts with <code>usb-tinysa.org</code>.</p>
+        <p>On Windows, unplug other gadgets that use the same USB chip, such as a NanoVNA. Windows cannot tell them apart, and Tinyview takes the first one it sees.</p>
+      </div>
+    </details>
+    <details>
+      <summary>It says another program is using the tinySA</summary>
+      <div><p>Only one program at a time can talk to the tinySA. Close tinySA-App, NanoVNA-Saver, a serial terminal (PuTTY, screen, the Arduino serial monitor) or a second copy of Tinyview. If nothing else is open, unplug the tinySA and plug it back in.</p></div>
+    </details>
+    <details>
+      <summary>Linux: “This account may not open the tinySA's USB port”</summary>
+      <div><p>Do step 3 of the Linux install: add your account to <code>dialout</code> (<code>uucp</code> on Arch), then log out and back in. <code>groups</code> in a terminal should then list it.</p></div>
+    </details>
+    <details>
+      <summary>Windows blocks it, or Defender removes it<span class="os">Windows</span></summary>
+      <div><p><b>Windows protected your PC</b> appears once, because the download is not signed: choose <b>More info</b>, then <b>Run anyway</b>. If your antivirus quarantines <code>tinyview.exe</code>, restore it from Windows Security › Protection history, or ask whoever manages your laptop.</p></div>
+    </details>
+    <details>
+      <summary>macOS says it cannot open or verify Tinyview<span class="os">macOS</span></summary>
+      <div><p>Do step 4 of the macOS install: <b>System Settings › Privacy &amp; Security › Open Anyway</b>. The button appears only after you have tried to open Tinyview once. The Terminal command there does the same.</p></div>
+    </details>
+    <details>
+      <summary>The AppImage does not start<span class="os">Linux</span></summary>
+      <div>
+        <p>Run it from a terminal to see why. If it was not made runnable, do step 2. If it mentions FUSE, run it this way instead:</p>
+        <div class="cmd"><code>~/Downloads/Tinyview-linux-x86_64.AppImage --appimage-extract-and-run</code><button class="copy" type="button">Copy</button></div>
+      </div>
+    </details>
+    <details>
+      <summary>The tinySA stays paused after Tinyview closed</summary>
+      <div><p>Tinyview asks the tinySA for one sweep at a time, and when it quits, the tinySA goes back to sweeping on its own. If the cable was pulled out while Tinyview was open, the tinySA stays paused: open Tinyview again, or resume the sweep from the tinySA's own menu.</p></div>
+    </details>
+    <details>
+      <summary>Where the files and settings are</summary>
+      <div>
+        <p>Save CSV asks where to save each time. It starts in the folder used last, and the first time in Documents. Auto save writes to the folder in its form.</p>
+        <p>Tinyview remembers the range, the RBW and the auto save form in <code>%LOCALAPPDATA%\tinyview\tinyview.ini</code> on Windows, <code>~/Library/Preferences/tinyview/tinyview.ini</code> on a Mac, and <code>~/.config/tinyview/tinyview.ini</code> on Linux.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="keep-h">
+  <div class="wrap">
+    <h2 id="keep-h">Updating and removing</h2>
+    <div class="cols">
+      <div><h3>Update</h3><p>Download again from this page: the buttons always give the newest version. Replace the old Tinyview folder, app or AppImage with the new one. Your settings stay.</p></div>
+      <div><h3>Remove</h3><p>Delete the Tinyview folder, the app in Applications, or the AppImage, and the settings file listed above if you want it gone too.</p></div>
+      <div><h3>Keep the tinySA safe</h3><p>Never connect a supply rail straight to the RF port. Its limits are +6 dBm and 5 V DC.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band alt foot">
+  <div class="wrap">
+    <p>Tinyview 0.5.0 · <a href="https://github.com/Hakim-Abdurrashid/tinyview/releases">All versions</a> · <a href="https://github.com/Hakim-Abdurrashid/tinyview">Source code</a> (MIT license). The downloads include Qt 6.12.1, under the GNU LGPL version 3; the notices are inside each download.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const names = ['windows', 'macos', 'linux'];
+  const label = {windows: 'Windows', macos: 'macOS', linux: 'Linux'};
+  const hint = document.getElementById('hint');
+
+  function detect() {
+    const ua = navigator.userAgent || '';
+    const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (/iPhone|iPad|Android/.test(ua)) return null;
+    if (/mac/i.test(p) || /Mac OS X/.test(ua)) return 'macos';
+    if (/win/i.test(p) || /Windows/.test(ua)) return 'windows';
+    if (/linux|x11/i.test(p) || /Linux|X11/.test(ua)) return 'linux';
+    return null;
+  }
+
+  function show(os, why) {
+    for (const el of document.querySelectorAll('[data-for]')) {
+      const on = el.dataset.for === os;
+      el.hidden = !on;
+      if (on) { el.classList.remove('panel-in'); void el.offsetWidth; el.classList.add('panel-in'); }
+    }
+    for (const b of document.querySelectorAll('.keys button')) b.setAttribute('aria-selected', String(b.dataset.os === os));
+    for (const k of document.querySelectorAll('.save-key')) k.innerHTML = os === 'macos' ? '<kbd>⌘</kbd> <kbd>S</kbd>' : '<kbd>Ctrl</kbd> <kbd>S</kbd>';
+    hint.textContent = why === 'detected' ? 'This computer looks like ' + label[os] + '. Pick another if you will run it elsewhere.'
+                     : why === 'guess' ? 'Pick the computer you will run it on.' : '';
+  }
+
+  const keys = document.querySelector('.keys');
+  keys.addEventListener('click', e => {
+    const b = e.target.closest('button[data-os]');
+    if (!b) return;
+    show(b.dataset.os, 'chosen');
+    if (location.hash !== '#' + b.dataset.os) location.hash = b.dataset.os;
+  });
+  keys.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const all = [...keys.querySelectorAll('button')];
+    const i = all.indexOf(document.activeElement);
+    if (i < 0) return;
+    const next = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
+    next.focus();
+    next.click();
+  });
+
+  function fromHash() {
+    const h = location.hash.slice(1);
+    if (names.includes(h)) { show(h, 'chosen'); return true; }
+    return false;
+  }
+  window.addEventListener('hashchange', fromHash);
+  if (!fromHash()) {
+    const os = detect();
+    show(os || 'windows', os ? 'detected' : 'guess');
+  }
+
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('button.copy');
+    if (!b) return;
+    const code = b.previousElementSibling;
+    const done = text => { b.textContent = text; setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      done('Copied');
+    } catch (err) {
+      const r = document.createRange();
+      r.selectNodeContents(code);
+      const s = getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      done('Selected');
+    }
+  });
+}
+</script>
+</body>
+</html>

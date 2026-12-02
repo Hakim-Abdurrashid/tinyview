@@ -1,0 +1,18 @@
+Tinyview is under the MIT license, in LICENSE.
+
+The downloads of Tinyview also hold software that is not part of Tinyview:
+
+Qt 6.12.1, by The Qt Company and its contributors, under the GNU Lesser
+General Public License version 3 (licenses/LGPL-3.0.txt, which adds to
+licenses/GPL-3.0.txt). Tinyview loads the Qt libraries at run time, so they
+can be swapped for other builds of the same Qt version. The source code of
+Qt 6.12.1 is at https://download.qt.io/official_releases/qt/6.12/6.12.1/
+Qt holds third-party code under its own licenses, which are listed at
+https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+Windows download: the MinGW-w64 runtime. libgcc and libstdc++ are under the
+GNU General Public License with the GCC Runtime Library Exception, and
+winpthreads is under the MIT license.
+
+Linux download: libraries copied from Ubuntu 22.04, where it was built, each
+under its own license.

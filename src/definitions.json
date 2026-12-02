@@ -1,0 +1,408 @@
+{
+  "window": {
+    "term": "Tinyview",
+    "text": "A live view of your tinySA Ultra. It plots the power the tinySA measures at each frequency and lets you choose what it measures. Point at any part to see what that part means."
+  },
+  "device": {
+    "term": "tinySA Ultra",
+    "text": "A spectrum analyzer: an instrument that measures how much radio power there is at each frequency. It steps across a range of frequencies and records the power it finds at every step."
+  },
+  "status": {
+    "term": "Status",
+    "text": "What the tinySA is doing. Sweeping means it is measuring across the range. Paused means it is holding still. Not connected means it cannot be found on USB."
+  },
+  "progress": {
+    "term": "Sweep progress",
+    "text": "How far the current sweep has come, judged by how long a sweep takes. The picture is redrawn when the sweep is complete, so every picture is one whole sweep."
+  },
+  "pause": {
+    "term": "Pause and Resume",
+    "text": "Pause lets the current sweep finish, then stops the tinySA so the picture holds still. The tinySA and this window then hold the same sweep. Resume starts sweeping again. If you change the range or the RBW while paused, the tinySA takes one sweep and then holds again."
+  },
+  "hint": {
+    "term": "Definitions",
+    "text": "Turns these definitions on or off. While they are on, point at anything in the window and wait a moment to read what it is."
+  },
+  "table.button": {
+    "term": "Table",
+    "text": "Shows or hides a list of every measured point as numbers: its frequency and its power."
+  },
+  "save": {
+    "term": "Save CSV",
+    "text": "Saves the sweep on the screen as a CSV file, plain text that spreadsheets and Python can read. It has one line for each measured point, in order from the start frequency to the stop frequency. Each line is an ordered pair: the frequency in Hz, then the power in dBm."
+  },
+  "auto.button": {
+    "term": "Auto save",
+    "text": "Opens the form for saving many sweeps by themselves, one CSV file for each. While files are being saved, this button stops it."
+  },
+  "auto.run": {
+    "term": "Auto save",
+    "text": "Sweeps over and over and saves every sweep as a CSV file of its own, either of the whole range or of one step of it after another. Set the range, the RBW, the folder, and how many files to make, then press Start saving."
+  },
+  "auto.close": {
+    "term": "Close",
+    "text": "Hides this form. A run that has been started goes on."
+  },
+  "auto.start": {
+    "term": "Start frequency of the run",
+    "text": "The lowest frequency of the run. Every sweep that is saved starts here. In steps, the first step starts here. It is sent to the tinySA when the run starts."
+  },
+  "auto.stop": {
+    "term": "Stop frequency of the run",
+    "text": "The highest frequency of the run. Every sweep that is saved ends here. In steps, the last step ends here, and then the run is finished."
+  },
+  "auto.step": {
+    "term": "Step by a span",
+    "text": "Measures the range in steps instead of all at once. The first step goes from the start up by one span, the next one goes on from there, and so on until the stop frequency is reached. Every step gets its own CSV files, named after the frequencies in them."
+  },
+  "auto.span": {
+    "term": "Span of each step",
+    "text": "How wide each step is. From 0.5 GHz to 5 GHz by a span of 0.25 GHz, the steps are 0.5 to 0.75 GHz, then 0.75 to 1 GHz, and so on up to 4.75 to 5 GHz. If the span does not fit a whole number of times, the last step is narrower and ends at the stop frequency."
+  },
+  "auto.rbw": {
+    "term": "Resolution bandwidth of the run",
+    "text": "The width of the filter used for every sweep that is saved. A narrower RBW shows finer detail, but each sweep, and so each file, takes longer. On Auto, the tinySA picks it for every step."
+  },
+  "auto.rbw.auto": {
+    "term": "Auto RBW",
+    "text": "The tinySA picks the filter itself when the run starts, and again at every step: the narrowest one that is at least twice as wide as the point spacing, up to its widest, 850 kHz."
+  },
+  "auto.rbw.option": {
+    "term": "RBW choice",
+    "text": "One of the nine filters in the tinySA Ultra. Signals closer together than about this width merge into one bump. A filter ten times narrower lets in ten times less noise, which lowers the noise floor by up to 10 dB."
+  },
+  "auto.rbw.time": {
+    "term": "Estimated sweep time",
+    "text": "About how long one sweep would take with this RBW, and so how often a file is saved. In steps, this is for the steps at the highest frequencies, which take longest."
+  },
+  "auto.name": {
+    "term": "File name",
+    "text": "What the files are called. Each gets an underscore and a number that counts up: with the name sweep they are sweep_1.csv, sweep_2.csv, sweep_3.csv and so on."
+  },
+  "auto.names": {
+    "term": "File names",
+    "text": "Every file is named after the range it holds: its lowest and its highest frequency, in the units chosen for the start and the stop, with _ for the decimal point. Then come an underscore and a number that counts up: 0_5GHz-0_75GHz_1.csv, 0_5GHz-0_75GHz_2.csv and so on."
+  },
+  "auto.folder": {
+    "term": "Folder",
+    "text": "Where the files are saved. Type its path, in which ~ stands for your home folder, or press Browse to pick it in the file explorer."
+  },
+  "auto.browse": {
+    "term": "Browse",
+    "text": "Opens the desktop's file explorer to pick the folder the files are saved in."
+  },
+  "auto.count": {
+    "term": "Number of CSV files",
+    "text": "How many files to make. One sweep makes one file, and the run ends by itself after the last one. Tick the box beside it to go on without a limit."
+  },
+  "auto.count.each": {
+    "term": "CSV files for each step",
+    "text": "How many files to make of each step. One sweep makes one file. After the last one the run goes on to the next step by itself, and after the last step it ends."
+  },
+  "auto.forever": {
+    "term": "Until I press Stop",
+    "text": "Makes files without a limit, one for every sweep, until Stop saving is pressed."
+  },
+  "auto.plan": {
+    "term": "What this run will do",
+    "text": "The names of the files and about how long they take. A file that is already in the folder is never written over: the numbers go on after the highest one there."
+  },
+  "auto.problem": {
+    "term": "What needs fixing",
+    "text": "The run cannot start yet. The box with the red border is the one to change."
+  },
+  "auto.progress": {
+    "term": "Progress of the run",
+    "text": "How many files have been saved so far. Only whole sweeps measured with the run's own range and RBW are saved."
+  },
+  "auto.start.button": {
+    "term": "Start saving",
+    "text": "Sets the range and RBW on the tinySA, waits until it has confirmed both, and then saves every sweep. In steps, it does so again for every step. While it runs, the range, the RBW, and Pause are locked."
+  },
+  "auto.stop.button": {
+    "term": "Stop saving",
+    "text": "Ends the run now. The files saved so far stay. The sweep in progress is not saved, because it is not complete."
+  },
+  "quit": {
+    "term": "Stop auto save and quit?",
+    "text": "Files are still being saved. Closing Tinyview would end that, so it asks first."
+  },
+  "quit.keep": {
+    "term": "Keep saving",
+    "text": "Goes back to Tinyview. The run continues as if nothing had happened."
+  },
+  "quit.quit": {
+    "term": "Stop and quit",
+    "text": "Ends the run and closes Tinyview. The files saved so far stay."
+  },
+  "help.button": {
+    "term": "Shortcuts",
+    "text": "Shows the keys that control this window."
+  },
+  "header": {
+    "term": "Title bar",
+    "text": "Names the instrument, says what it is doing, and holds the buttons that control the view."
+  },
+  "settings": {
+    "term": "Settings",
+    "text": "What you can choose: the range of frequencies to measure, the resolution bandwidth, and which powers the plot shows."
+  },
+  "readings.panel": {
+    "term": "Readings",
+    "text": "Numbers taken from the latest sweep, and from the settings the tinySA says it is using."
+  },
+  "message": {
+    "term": "Message",
+    "text": "Tells you what happened to your last change, or what needs fixing. A change is only called set after the tinySA has been asked for the value and gave the same one back, and a file is only called saved once all of it is written."
+  },
+
+  "start": {
+    "term": "Start frequency",
+    "text": "The lowest frequency the tinySA measures. It is the left edge of the plot, where every sweep begins."
+  },
+  "stop": {
+    "term": "Stop frequency",
+    "text": "The highest frequency the tinySA measures. It is the right edge of the plot, where every sweep ends."
+  },
+  "setrange": {
+    "term": "Set range",
+    "text": "Sends the start and stop frequencies to the tinySA, then asks for them back to confirm that they were accepted. Pressing Enter in either box does the same."
+  },
+  "rbw": {
+    "term": "Resolution bandwidth (RBW)",
+    "text": "The width of the filter the tinySA looks through at each step. It sets how close two signals can be and still show as two. A narrower RBW shows finer detail and lowers the noise floor, but the sweep takes longer."
+  },
+  "rbw.auto": {
+    "term": "Auto RBW",
+    "text": "The tinySA picks the filter itself: the narrowest one that is at least twice as wide as the point spacing, up to its widest, 850 kHz. It picks again when the range changes."
+  },
+  "rbw.option": {
+    "term": "RBW choice",
+    "text": "One of the nine filters in the tinySA Ultra. Signals closer together than about this width merge into one bump. A filter ten times narrower lets in ten times less noise, which lowers the noise floor by up to 10 dB."
+  },
+  "rbw.time": {
+    "term": "Estimated sweep time",
+    "text": "About how long one sweep of the present range would take with this RBW. It is worked out from the last sweep, or from typical speeds when there has not been one."
+  },
+  "axis": {
+    "term": "Power axis settings",
+    "text": "Choose which powers the plot shows, from bottom to top. This only changes the picture; the tinySA measures the same either way."
+  },
+  "axis.auto": {
+    "term": "Auto scale",
+    "text": "Fits the power axis to the trace, so the whole trace stays in view. Turn it off to hold the axis still and compare one sweep with another."
+  },
+  "axis.top": {
+    "term": "Top of the power axis",
+    "text": "The power at the upper edge of the plot. On a spectrum analyzer this is called the reference level. Here it only changes the picture."
+  },
+  "axis.bottom": {
+    "term": "Bottom of the power axis",
+    "text": "The power at the lower edge of the plot. Set it a little below the noise floor to see the whole trace."
+  },
+
+  "plot": {
+    "term": "Spectrum plot",
+    "text": "Power against frequency. Frequency runs from left to right and power from bottom to top, so a signal shows as a spike: where it stands is its frequency, and how tall it is tells its power."
+  },
+  "plot.above": {
+    "term": "Above the trace",
+    "text": "Empty space: at this frequency the tinySA found no signal this strong. The line and dot mark the nearest measured point."
+  },
+  "plot.below": {
+    "term": "Below the trace",
+    "text": "The space under the trace, shaded to make the trace easier to see. A signal this weak would be hidden beneath what was measured here."
+  },
+  "plot.waiting": {
+    "term": "Waiting for a sweep",
+    "text": "The tinySA is measuring with new settings. The plot appears when the first whole sweep is done, so old measurements are never shown as new ones."
+  },
+  "plot.problem": {
+    "term": "Nothing to show yet",
+    "text": "The plot needs a tinySA that is connected, switched on, and answering. This says what is missing. It carries on by itself once that is fixed."
+  },
+  "trace": {
+    "term": "Trace",
+    "text": "The line through every point of the latest sweep. A spike is a signal at that frequency. The low, jittery part is noise. Each point shows the power that came through the RBW filter there."
+  },
+  "point": {
+    "term": "Measured point",
+    "text": "One frequency at which the tinySA measured power. When its filter is narrow compared with the gap to the next point, it takes several readings across that gap and keeps the strongest."
+  },
+  "peak": {
+    "term": "Peak",
+    "text": "The measured point with the highest power in this sweep. Reading the frequency and power of the peak is the most common job of a spectrum analyzer."
+  },
+  "peak.power": {
+    "term": "Peak power",
+    "text": "The power of the strongest point in this sweep."
+  },
+  "peak.frequency": {
+    "term": "Peak frequency",
+    "text": "The frequency of the strongest point in this sweep. It is exact only to within the point spacing and the RBW."
+  },
+  "floor": {
+    "term": "Noise floor",
+    "text": "The level the trace rests at where there is no signal: noise from the analyzer itself and from its surroundings. Weaker signals are hidden below it. Shown here as the median, the middle value of all the points."
+  },
+  "grid.power": {
+    "term": "Power grid line",
+    "text": "Marks a round power, so you can read how high the trace is. Every step of 10 dB upward is ten times more power."
+  },
+  "grid.frequency": {
+    "term": "Frequency grid line",
+    "text": "Marks a round frequency, so you can read where along the range something is."
+  },
+  "xaxis": {
+    "term": "Frequency axis",
+    "text": "Frequency is how many times a second a signal repeats. The axis runs from the start frequency at the left to the stop frequency at the right."
+  },
+  "yaxis": {
+    "term": "Power axis",
+    "text": "How strong the signal is at each frequency, in dBm. Higher is stronger. The numbers are usually negative because received signals are far weaker than one milliwatt."
+  },
+
+  "center": {
+    "term": "Center frequency",
+    "text": "The middle of the range, halfway between start and stop. Center and span describe the same range as start and stop."
+  },
+  "span": {
+    "term": "Span",
+    "text": "The width of the range: the stop frequency minus the start frequency. A smaller span zooms in."
+  },
+  "points": {
+    "term": "Points",
+    "text": "How many frequencies are measured in each sweep. They are spread evenly from start to stop."
+  },
+  "spacing": {
+    "term": "Point spacing",
+    "text": "How far apart two neighboring points are: the span divided by the number of gaps between the points."
+  },
+  "readings": {
+    "term": "Readings per point",
+    "text": "How many times the tinySA measures for each point. When the RBW filter is narrower than twice the point spacing, it takes several readings spread across the gap and keeps the strongest, so a signal between two points is not missed. More readings make the sweep slower."
+  },
+  "sweeptime": {
+    "term": "Sweep time",
+    "text": "How long one sweep takes. A sweep is one pass from start to stop, measuring every point on the way. A wider span or a narrower RBW makes it longer."
+  },
+  "attenuation": {
+    "term": "Attenuation",
+    "text": "How much the tinySA weakens the incoming signal before measuring it. Attenuation protects the input from strong signals, but it also hides weak ones by raising the noise floor. The readings already allow for it."
+  },
+  "battery": {
+    "term": "Battery",
+    "text": "The voltage of the tinySA's internal battery. Roughly 4.2 V is full, and it needs charging when it falls toward 3.3 V."
+  },
+
+  "table": {
+    "term": "Table of points",
+    "text": "The latest sweep as numbers, one row for each measured point. The row of the peak is marked."
+  },
+  "table.number": {
+    "term": "Point number",
+    "text": "Counts the points from the start of the range to the stop. Point 1 is at the start frequency."
+  },
+  "table.frequency": {
+    "term": "Frequency",
+    "text": "The frequency at which this point was measured."
+  },
+  "table.power": {
+    "term": "Power",
+    "text": "The power measured at this point, in dBm, through the RBW filter."
+  },
+
+  "unit.dBm": {
+    "term": "dBm",
+    "text": "Decibels compared with one milliwatt, the usual unit of signal power. 0 dBm is 1 mW. Every 10 dB down is ten times less power: −30 dBm is 1 µW, and −90 dBm is 1 pW, a trillionth of a watt."
+  },
+  "unit.dB": {
+    "term": "dB (decibel)",
+    "text": "A ratio between two powers, not an amount of power. 3 dB is about double, 10 dB is ten times, and 20 dB is a hundred times."
+  },
+  "unit.Hz": {
+    "term": "Hz (hertz)",
+    "text": "Cycles per second, the unit of frequency. A signal of 60 Hz repeats 60 times every second."
+  },
+  "unit.kHz": {
+    "term": "kHz (kilohertz)",
+    "text": "One thousand hertz: one thousand cycles per second."
+  },
+  "unit.MHz": {
+    "term": "MHz (megahertz)",
+    "text": "One million hertz, or 1,000 kHz. FM radio stations are between 88 and 108 MHz."
+  },
+  "unit.GHz": {
+    "term": "GHz (gigahertz)",
+    "text": "One billion hertz, or 1,000 MHz. Wi-Fi uses frequencies around 2.4 GHz and 5 GHz."
+  },
+  "unit.s": {
+    "term": "s (seconds)",
+    "text": "The unit of time used for the sweep time."
+  },
+  "unit.min": {
+    "term": "min (minutes)",
+    "text": "The unit of time used for long sweeps. One minute is 60 seconds."
+  },
+  "unit.h": {
+    "term": "h (hours)",
+    "text": "The unit of time used for very long sweeps. One hour is 3,600 seconds."
+  },
+  "unit.days": {
+    "term": "Days",
+    "text": "The unit of time used for extremely long sweeps. A wider RBW or a smaller span brings the time down."
+  },
+  "unit.V": {
+    "term": "V (volts)",
+    "text": "The unit of electrical voltage, used here for the battery."
+  },
+
+  "help": {
+    "term": "Keyboard shortcuts",
+    "text": "The keys that control this window. Press ? or Escape to close this list."
+  },
+  "help.space": {
+    "term": "Space",
+    "text": "Holds the picture still, or starts sweeping again."
+  },
+  "help.save": {
+    "term": "Ctrl+S",
+    "text": "Saves the sweep on the screen as a CSV file. A dialog asks where, with a name already filled in."
+  },
+  "help.f": {
+    "term": "F",
+    "text": "Shows or hides the auto save form, which saves many sweeps by themselves. During a run, F and then Enter stops it."
+  },
+  "help.s": {
+    "term": "S",
+    "text": "Moves to the start frequency box so you can type a new one. Tab goes on to the next box, and Enter sets the range."
+  },
+  "help.e": {
+    "term": "E",
+    "text": "Moves to the stop frequency box so you can type a new one. Enter sets the range."
+  },
+  "help.r": {
+    "term": "R",
+    "text": "Opens the list of resolution bandwidths. Use the arrow keys and Enter to choose one."
+  },
+  "help.a": {
+    "term": "A",
+    "text": "Turns on auto scale, which fits the power axis to the trace."
+  },
+  "help.t": {
+    "term": "T",
+    "text": "Shows or hides the table of measured points."
+  },
+  "help.d": {
+    "term": "D",
+    "text": "Turns these definitions on or off."
+  },
+  "help.help": {
+    "term": "?",
+    "text": "Shows or hides the list of keyboard shortcuts."
+  },
+  "help.q": {
+    "term": "Q",
+    "text": "Closes this window. The tinySA goes back to sweeping on its own."
+  }
+}

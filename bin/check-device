@@ -1,0 +1,12 @@
+#!/bin/sh
+# Checks saving and auto save on the real tinySA. Close Tinyview first.
+# Nothing opens on the screen, and the range and RBW are put back at the end.
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+mkdir -p "$ROOT/build/device"
+cd "$ROOT/build/device"
+
+qmake6 "$ROOT/tests/device_check.pro" > /dev/null
+make -j"$(nproc)" > /dev/null
+exec ./device_check "$@"

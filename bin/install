@@ -1,0 +1,20 @@
+#!/bin/sh
+# Installs for this user only, so it needs no password.
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+"$ROOT/bin/build"
+
+BIN="$HOME/.local/bin"
+APPS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+ICONS="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps"
+mkdir -p "$BIN" "$APPS" "$ICONS"
+
+# Beside the target and then renamed, so a running copy is not disturbed.
+install -m755 "$ROOT/build/tinyview" "$BIN/.tinyview.new"
+mv "$BIN/.tinyview.new" "$BIN/tinyview"
+install -m644 "$ROOT/desktop/tinyview.svg" "$ICONS/tinyview.svg"
+sed "s|^Exec=.*|Exec=$BIN/tinyview|" "$ROOT/desktop/tinyview.desktop" > "$APPS/tinyview.desktop"
+update-desktop-database "$APPS" 2>/dev/null || true
+
+echo "Installed $BIN/tinyview and its launcher entry"

@@ -1,0 +1,17 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="AutoPanel.qml">AutoPanel.qml</file>
+        <file alias="DefinitionCard.qml">DefinitionCard.qml</file>
+        <file alias="FrequencyInput.qml">FrequencyInput.qml</file>
+        <file alias="HelpOverlay.qml">HelpOverlay.qml</file>
+        <file alias="PointTable.qml">PointTable.qml</file>
+        <file alias="QuitDialog.qml">QuitDialog.qml</file>
+        <file alias="Readout.qml">Readout.qml</file>
+        <file alias="ViewButton.qml">ViewButton.qml</file>
+        <file alias="ViewCheck.qml">ViewCheck.qml</file>
+        <file alias="ViewChoice.qml">ViewChoice.qml</file>
+        <file alias="ViewField.qml">ViewField.qml</file>
+        <file alias="definitions.json">definitions.json</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,10 @@
+/build/
+/pkgbuild/pkg/
+/pkgbuild/src/
+*.pkg.tar.*
+/AppDir/
+/dist/
+*.AppImage
+*.dmg
+/Tinyview/
+Tinyview-*.zip
